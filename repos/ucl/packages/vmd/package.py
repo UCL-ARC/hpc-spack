@@ -44,7 +44,7 @@ class Vmd(Package):
     )
     manual_download = True
 
-    depends_on("libXcursor", type=("run", "link"))
+    depends_on("libxcursor", type=("run", "link"))
     depends_on("libx11", type=("run", "link"))
     depends_on("libxinerama", type=("run", "link"))
     depends_on("gl@3:", type=("run", "link"))
@@ -69,7 +69,7 @@ class Vmd(Package):
         # on what is installed on the host
         patchelf = which("patchelf")
         rpath = ":".join(
-            self.spec[dep].libs.directories[0] for dep in ["libXcursor", "libx11", "libxi", "libxinerama", "gl"]
+            self.spec[dep].libs.directories[0] for dep in ["libxcursor", "libx11", "libxi", "libxinerama", "gl"]
         )
         patchelf("--set-rpath", rpath, join_path(self.prefix, "lib64", "vmd_LINUXAMD64"))
 
