@@ -7,8 +7,11 @@ spack:
   - matrix:
     - - vmd@2.0.0a8
     - - '%gcc@12.3.0'
+
   concretizer:
     unify: when_possible
+
   view: false
+
   include_concrete:
   - /lustre/apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/base
