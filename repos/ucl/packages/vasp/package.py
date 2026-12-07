@@ -2,7 +2,7 @@
 # Spack Project Developers. See the top-level COPYRIGHT file for details.
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
-# UCL: added VASP 6.6.0, 6.5.1, added oneapi and intel compiler arch files to edit(), undeprecate 5.x 
+# UCL: added VASP 6.6.0, 6.5.1, added oneapi and intel compiler arch files to edit(), undeprecate 5.x, add vtst 
 
 import os
 
@@ -54,6 +54,15 @@ class Vasp(MakefilePackage, CudaPackage):
         when="+vaspsol",
     )
 
+    # we could put more logic in to get different versions of vtst for different VASP versions,
+    # currently just going with this.
+    resource(
+        name="vtst",
+        git="https://github.com/henkelmangroup/vtstcode.git",
+        tag="v6.6.1",
+        when="+vtst",
+    )
+
     variant("openmp", default=False, when="@6:", description="Enable openmp build")
 
     variant("scalapack", default=False, when="@:5", description="Enables build with SCALAPACK")
@@ -67,6 +76,14 @@ class Vasp(MakefilePackage, CudaPackage):
         when="@:6.2",
         description="Enable VASPsol implicit solvation model\n"
         "https://github.com/henniggroup/VASPsol",
+    )
+    # there are more versions of vtst tools but tag v6.6.1 has versions for these VASP versions
+    variant(
+        "vtst",
+        default=False,
+        when="6.4.3:6.6.1",
+        description="Enable VASP Transition State Tools\n"
+        "https://github.com/henkelmangroup/vtstcode",
     )
     variant("shmem", default=True, description="Enable use_shmem build flag")
     variant("hdf5", default=False, when="@6.2:", description="Enabled HDF5 support")
@@ -320,6 +337,8 @@ class Vasp(MakefilePackage, CudaPackage):
         if spec.satisfies("+vaspsol"):
             cpp_options.append("-Dsol_compat")
             copy("VASPsol/src/solvation.F", "src/")
+        if spec.satisfies("vtst"):
+            copy("vtstcode/vtstcode6.6.1/*", "src/")
 
         if spec.satisfies("+hdf5"):
             cpp_options.append("-DVASP_HDF5")
