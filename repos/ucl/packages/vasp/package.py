@@ -63,6 +63,14 @@ class Vasp(MakefilePackage, CudaPackage):
         when="+vtst",
     )
 
+    # add a locally-stored patch for vtst
+    patch(
+        "file:///apps/pkg-store/VASP-6.5.1/vasp6.5.1_vtsttools6.5.1.patch",
+        sha256="a6f3b89ff0b7cf4fd08de3ec072ad474d01dabd980dd587ed909590e45f73f3d",
+        when="6.5.1 +vtst",
+        level=2,
+    )
+
     variant("openmp", default=False, when="@6:", description="Enable openmp build")
 
     variant("scalapack", default=False, when="@:5", description="Enables build with SCALAPACK")
