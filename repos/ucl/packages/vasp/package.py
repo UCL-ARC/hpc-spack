@@ -67,7 +67,7 @@ class Vasp(MakefilePackage, CudaPackage):
     patch(
         "file:///apps/pkg-store/VASP-6.5.1/vasp6.5.1_vtsttools6.5.1.patch",
         sha256="a6f3b89ff0b7cf4fd08de3ec072ad474d01dabd980dd587ed909590e45f73f3d",
-        when="6.5.1 +vtst",
+        when="@=6.5.1 +vtst",
         level=2,
     )
 
@@ -89,7 +89,7 @@ class Vasp(MakefilePackage, CudaPackage):
     variant(
         "vtst",
         default=False,
-        when="6.4.3:6.6.1",
+        when="@6.4.3:6.6.1",
         description="Enable VASP Transition State Tools\n"
         "https://github.com/henkelmangroup/vtstcode",
     )
@@ -345,8 +345,10 @@ class Vasp(MakefilePackage, CudaPackage):
         if spec.satisfies("+vaspsol"):
             cpp_options.append("-Dsol_compat")
             copy("VASPsol/src/solvation.F", "src/")
+
         if spec.satisfies("vtst"):
-            copy("vtstcode/vtstcode6.6.1/*", "src/")
+            if spec.satisfies("@=6.5.1"):
+                copy_tree("vtstcode/vtstcode" + self.spec.version), "src/")
 
         if spec.satisfies("+hdf5"):
             cpp_options.append("-DVASP_HDF5")
