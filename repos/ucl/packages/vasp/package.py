@@ -348,7 +348,7 @@ class Vasp(MakefilePackage, CudaPackage):
 
         if spec.satisfies("vtst"):
             if spec.satisfies("@=6.5.1"):
-                copy_tree("vtstcode/vtstcode" + self.spec.version), "src/")
+                copy_tree("vtstcode/vtstcode" + self.spec.version, "src/")
 
         if spec.satisfies("+hdf5"):
             cpp_options.append("-DVASP_HDF5")
