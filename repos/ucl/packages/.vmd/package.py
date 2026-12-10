@@ -23,6 +23,11 @@ class Vmd(Package):
 
     homepage = "https://www.ks.uiuc.edu/Research/vmd/"
     version(
+        "2.0.0",
+        sha256="7419c6a7b555eca443fca694bbe6e92efefdb070d83095196edadead0871d7e6",
+        url="file//{0}/vmd-2.0.0.bin.LINUXAMD64.tar.gz".format(os.getcwd())
+    )
+    version(
         "2.0.0a8",
         sha256="7e1ac3e7a53ad626da29cd0531392a06671c1c78a38ec382f2292e7cbe2d7da6",
         url="file//{0}/vmd-2.0.0a8.bin.LINUXAMD64.tar.gz".format(os.getcwd()),
