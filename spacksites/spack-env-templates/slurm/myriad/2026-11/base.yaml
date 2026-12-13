@@ -1,0 +1,95 @@
+spack:
+
+  packages:
+    quantum-espresso:
+      package_attributes:
+        parallel: false
+
+    charmpp:
+      package_attributes:
+        parallel: false
+
+    python:
+      prefer: ['@3.11']
+
+    fftw-api:
+      require: 'fftw'
+
+  concretizer:
+    unify: when_possible
+
+  view: false
+
+  definitions:
+    - compiler: ['%gcc@14.2.0']
+    - package_specs:
+      - beast2@2.7.7
+      - gatk@4.5.0.0
+      - picard@3.3.0
+      - nextflow@26.04.6-standalone
+      - parallel@20260922
+      - vmd@=2.0.0
+      - miniconda3@25.5.1
+    - package_specs_compiler:
+      - apr@1.7.5
+      - apr-util@1.6.3
+      - bcftools@1.23.1
+      - bedtools2@2.31.1
+      - bgen@1.1.7
+      - bwa@0.7.19
+      - cmake@3.31.11
+      - curl@8.22.0 +libidn2
+      - fftw@3.3.11 -mpi -openmp
+      - git@2.55.0 +tcltk
+      - gsl@2.8
+      - gzip@1.15
+      - hdf5@1.14.6 +cxx +fortran -mpi +hl
+      - hdf5@1.14.6 +fortran +mpi +hl
+      - htslib@1.23.1
+      - openmpi@4.1.6 fabrics=cma schedulers=slurm +legacylaunchers
+      - python@3.11.17
+      - python@3.14.9
+      - qctool@2.2.0 cxxflags="-include cstdint" cflags="-DZ_HAVE_UNISTD_H"
+      - ncdu@1.22 
+      - netcdf-c@4.10.0 -mpi
+      - netcdf-fortran@4.6.4
+      - samtools@1.23.1
+      - strace@6.15
+      - subversion@1.14.5
+      # stop it picking an openblas with threads=openmp purely for package reuse
+      - castep@26.11 +libxc ^openblas threads=none
+      - cp2k@2026.2 +mpi ^openblas threads=openmp
+      - gromacs@2025.0 +plumed
+      - nwchem@7.3.1
+      - octopus@16.2 +mpi ^openmpi@4.1.6
+      - libxc@7.1.2
+      - namd@3.0.3 ^charmpp backend=multicore ^fftw -mpi
+      - netlib-lapack@3.12.1 +shared
+      - netlib-scalapack@2.2.3
+      - numactl@2.0.19
+      - openblas@0.3.34 threads=none
+      - openblas@0.3.34 threads=openmp
+      - plumed@2.10.0 +pytorch
+      - quantum-espresso@7.6 
+      - lammps@20250722.4 +mpi +python +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +plumed +qeq +reaction +reaxff +replica +rigid +rheo +shock +sph +spin +srd +tally +uef +voronoi +yaff 
+      - glpk@5.0 +gmp
+      - grace@5.1.25 cflags=-std=gnu89 ^fftw -mpi -openmp ^motif cflags=-std=gnu17
+      - openbabel@3.2.0 +openmp
+      - openfoam@2606 +int64
+      - paraview@6.2.0 +python ^[virtuals=gl] osmesa ^llvm
+      - salome-medcoupling@9.15.0 ^swig@4.4.1
+      - tmux@3.6a
+      - screen@5.0.1
+      - emacs@31.1 gui=x11
+      - nano@8.7
+      - mamba@2.3.0
+      - libnsl@2.0.1
+      - xcb-util@0.4.1
+      - xcb-util-cursor@0.1.6
+      - libxcursor@1.2.3
+
+  specs:
+    - $package_specs
+    - matrix:
+      - [$package_specs_compiler]
+      - [$compiler]

@@ -1,0 +1,37 @@
+spack:
+
+  packages:
+
+    cuda:
+      prefer: ['@12.9']
+
+    python:
+      prefer: ['@3.11']
+    
+    fftw-api:
+      require: 'fftw'
+
+    mpi:
+      require:
+        - 'openmpi@5'
+
+    vasp:
+      require:
+        - '%blas,c,cxx,fortran,lapack=nvhpc@26.9'
+
+  concretizer:
+    unify: when_possible
+    reuse:
+      from:
+        - type: environment
+          path: /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/base
+
+  view: false
+
+  include:
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/gpu_base/spack.lock
+ 
+  specs:
+    - 'vasp@6.4.3 +openmp +cuda cuda_arch=70,80,90 +hdf5 ^fftw~mpi+openmp ^wannier90@3.1.0~mpi ^nccl cuda_arch=70,80,90 ^netlib-scalapack@2.2.2'
+    - 'vasp@6.5.1 +openmp +cuda cuda_arch=70,80,90 +hdf5 ^fftw~mpi+openmp ^wannier90@3.1.0~mpi ^nccl cuda_arch=70,80,90 ^netlib-scalapack@2.2.2'
+    - 'vasp@6.6.1 +openmp +cuda cuda_arch=70,80,90 +hdf5 ^fftw~mpi+openmp ^wannier90@3.1.0~mpi ^nccl cuda_arch=70,80,90 ^netlib-scalapack@2.2.2'

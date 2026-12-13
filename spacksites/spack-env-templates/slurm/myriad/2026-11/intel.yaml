@@ -1,0 +1,25 @@
+spack:
+
+  concretizer:
+    unify: when_possible
+
+  view: false
+
+  definitions:
+    - compiler: ['%intel-oneapi-compilers@2026.1.1']
+    - package_specs_compiler:
+      - intel-oneapi-mpi@2021.18.0 # +external-libfabric
+      - intel-oneapi-mkl@2026.1.0 +cluster mpi_family=mpich ^intel-oneapi-mpi
+      - intel-oneapi-mkl@2026.1.0 +cluster mpi_family=openmpi ^openmpi@4%intel-oneapi-compilers@2026.1.1
+      - openmpi@4.1.6 fabrics=cma schedulers=slurm +legacylaunchers
+      - wannier90@3.1.0 ~mpi
+      - vasp@6.6.1 +openmp +wannier90 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi  
+      - vasp@6.5.1 +openmp +wannier90 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi 
+      - vasp@6.4.3 +openmp +wannier90 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi 
+      - vasp@=5.4.4 +scalapack %c,cxx,fortran=oneapi@=2026.1.1 ^mpi=intel-oneapi-mpi ^[virtuals=blas,lapack,scalapack,fftw-api] intel-oneapi-mkl
+      - hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
+
+  specs:
+    - matrix:
+      - [$package_specs_compiler]
+      - [$compiler]
