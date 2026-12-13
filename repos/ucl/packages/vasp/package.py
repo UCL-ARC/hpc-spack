@@ -287,10 +287,11 @@ class Vasp(MakefilePackage, CudaPackage):
 
         if spec.satisfies("^scalapack"):
             cpp_options.append("-DscaLAPACK")
-            if spec.satisfies("%nvhpc"):
-                llibs.append("-Mscalapack")
-            else:
-                llibs.append(spec["scalapack"].libs.ld_flags)
+            # if spec.satisfies("%nvhpc"):
+            #     llibs.append("-Mscalapack")
+            # else:
+            #     llibs.append(spec["scalapack"].libs.ld_flags)
+            llibs.append(spec["scalapack"].libs.ld_flags)
 
         if spec.satisfies("+cuda"):
             # openacc
