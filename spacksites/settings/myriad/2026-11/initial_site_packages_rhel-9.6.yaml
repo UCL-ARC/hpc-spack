@@ -4,7 +4,7 @@ packages:
   # All MPI things need to use the same hwloc, ucx and pmix as Slurm.
   hwloc:
     externals:
-    - spec: hwloc@2.4.1
+    - spec: hwloc@2.4.1 +cuda
       prefix: /usr
     buildable: false
 
@@ -28,7 +28,7 @@ packages:
 
   ucx:
     externals:
-    - spec: ucx@1.17.0
+    - spec: ucx@1.17.0 # +thread_multiple
       prefix: /usr
     buildable: false
 
@@ -46,7 +46,7 @@ packages:
 
   slurm:
     externals:
-    - spec: slurm@25 +hwloc +mariadb +pmix +restd
+    - spec: slurm@26 +hwloc +mariadb +pmix +restd
       prefix: /usr
     buildable: false
     #extra_attributes:
@@ -64,17 +64,21 @@ packages:
 
   # zlib bits
   zlib-api:
-    require: 'zlib-ng'
+    require: zlib-ng
 
   zlib-ng:
-    require:
+    prefer:
     - spec: +new_strategies
 
   openmpi:
     require:
-    - spec: 'fabrics=ucx,cma schedulers=slurm +legacylaunchers'
+      - spec: "fabrics=cma schedulers=slurm +legacylaunchers"
+        when: "@4"
+      - spec: "+cuda fabrics=cma schedulers=slurm"
+        when: "@5"
     prefer:
-    - '@4.1.6'
+      - spec: "@4.1.6"
+        when: "@4"
 
   # group restrictions
   castep:
