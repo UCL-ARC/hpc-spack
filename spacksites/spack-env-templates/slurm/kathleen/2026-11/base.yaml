@@ -37,7 +37,7 @@ spack:
       - htslib@1.23.1
       - openmpi@4.1.6 fabrics=psm2,ofi schedulers=slurm +legacylaunchers
       - python@3.11.15
-      - python@3.14.5
+      - python@3.14.9
       - netcdf-c@4.10.0 -mpi
       - netcdf-fortran@4.6.2
       - samtools@1.23.1
