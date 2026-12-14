@@ -6,17 +6,17 @@ spack:
   view: false
 
   include:
-  - /lustre/apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/base/spack.lock
-  - /lustre/apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/moreapps/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/base/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/moreapps/spack.lock
 
   definitions:
     - compiler: ['%gcc@14.2.0']
     - package_specs:
       - miniconda3@25.5.1
     - package_specs_compiler:
-      - salome-medcoupling@9.15.0
-      - mamba@2.3.0
       - gromacs@2026.1 -double
+      - mamba@2.3.0
+      - salome-medcoupling@9.15.0
 
   specs:
     - $package_specs
