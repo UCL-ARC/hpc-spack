@@ -70,6 +70,9 @@ packages:
     prefer:
     - spec: +new_strategies
 
+  fftw-api:
+    require: 'fftw'
+
   openmpi:
     require:
     - spec: 'fabrics=psm2,ofi schedulers=slurm +legacylaunchers'
@@ -89,5 +92,5 @@ packages:
   vasp:
     permissions:
       read: group
-      group: ag-archpc-vasp65
+      group: ag-archpc-vasp66
 
