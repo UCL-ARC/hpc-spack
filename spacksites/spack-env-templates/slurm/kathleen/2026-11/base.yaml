@@ -49,7 +49,7 @@ spack:
       - cp2k@2024.3
       - gromacs@2024.3 -double
       - libxc@7.0.0
-      - namd@3.0.1 ^charmpp backend=ucx pmi=pmix ^fftw -mpi
+      - namd@3.0.2 ^charmpp backend=ucx pmi=pmix ^fftw -mpi
       - netlib-scalapack@2.2.3
       - numactl@2.0.19
       - openblas@0.3.33 threads=none
