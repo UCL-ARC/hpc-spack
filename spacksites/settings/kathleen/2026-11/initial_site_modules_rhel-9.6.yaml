@@ -29,6 +29,12 @@ modules:
         environment:
           set:
             HDF5_USE_FILE_LOCKING: 'FALSE'
+      vmd:
+        conflict:
+          - 'mpi'
+        load:
+           - 'compilers/gcc/12.3.0/gcc-12.3.0'
+           - 'libxcursor'
 
       projections:
         # Named packages where we have more than one installed so need different module names.
