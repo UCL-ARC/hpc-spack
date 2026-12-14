@@ -41,7 +41,7 @@ spack:
     - package_specs_compiler:
       - namd@3.0.3 +cuda +single_node_gpu cuda_arch=70,80,90 ^charmpp +cuda backend=multicore ^fftw -mpi
       - lammps@20250722.4 +cuda +mpi +python +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace -kokkos +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +plumed +qeq +reaction +reaxff +replica +rigid +rheo +shock +sph +spin +srd +tally +uef +voronoi +yaff cuda_arch=70,80,90 fft=fftw3
-      - gromacs@2026.3 -mpi +cuda cuda_arch=70,80,90
+      - gromacs@2026.3 ~~mpi +cuda cuda_arch=70,80,90
       - gromacs@2025.0 +cuda cuda_arch=70,80,90 +plumed 
       - octopus@16.2 +mpi +cuda cuda_arch=70,80,90 ^cuda@12.5.1+allow-unsupported-compilers
       - plumed@2.10.0 +pytorch ^py-torch +cuda cuda_arch=70,80,90 
