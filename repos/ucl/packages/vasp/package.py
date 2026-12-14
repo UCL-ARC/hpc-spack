@@ -130,6 +130,9 @@ class Vasp(MakefilePackage, CudaPackage):
     )
     conflicts("+vaspsol", when="+cuda", msg="+vaspsol only available for CPU")
     requires("%nvhpc", when="+cuda", msg="vasp requires nvhpc to build the openacc build")
+    # intel mkl/mpi conflicts with ilp64, which is a default behaviour
+    requires("^intel-oneapi-mkl~ilp64", when="^intel-oneapi-mkl")
+    requires("^intel-oneapi-mpi~ilp64", when="^intel-oneapi-mpi")
     # the mpi compiler wrappers in nvhpc assume nvhpc is the underlying compiler, seemingly
     conflicts("^[virtuals=mpi] nvhpc", when="%gcc", msg="nvhpc mpi requires nvhpc compiler")
     conflicts("^[virtuals=mpi] nvhpc", when="%aocc", msg="nvhpc mpi requires nvhpc compiler")
