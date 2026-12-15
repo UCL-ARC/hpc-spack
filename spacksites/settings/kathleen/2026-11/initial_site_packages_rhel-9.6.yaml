@@ -71,7 +71,7 @@ packages:
     - spec: +new_strategies
 
   fftw-api:
-    prefer: 'fftw'
+    prefer: ['fftw']
 
   openmpi:
     require:
