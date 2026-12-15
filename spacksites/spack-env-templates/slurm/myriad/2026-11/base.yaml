@@ -26,7 +26,7 @@ spack:
       - beast2@2.7.7
       - gatk@4.5.0.0
       - picard@3.3.0
-      - nextflow@26.04.6-standalone
+      - nextflow@26.04.6-standalone ^openjdk@25.0.2_10
       - parallel@20260922
       - vmd@=2.0.0
       - miniconda3@25.5.1
@@ -56,6 +56,8 @@ spack:
       - samtools@1.23.1
       - strace@6.15
       - subversion@1.14.5
+      - subread@2.1.1
+      - vcftools@0.1.17
       # stop it picking an openblas with threads=openmp purely for package reuse
       - castep@26.11 +libxc ^openblas threads=none
       - cp2k@2026.2 +mpi ^openblas threads=openmp
