@@ -15,4 +15,4 @@ spack:
     - cuda@12.9.1
     - cuda@13.4.1
     - cudnn@9.11.1.4-12 # last version that supports cuda_arch=70
-    - nvhpc@26.9 default_cuda=12.9
+    - nvhpc@26.9+mpi default_cuda=12.9
