@@ -19,7 +19,10 @@ spack:
     - package_specs:
       - beast2@2.7.7
       - gatk@4.5.0.0
+      - miniconda3@25.5.1
+      - parallel@20240822
       - picard@3.3.0
+      - vmd@2.0.0a8
     - package_specs_compiler:
       - apr@1.7.5
       - apr-util@1.6.3
@@ -28,8 +31,11 @@ spack:
       - bwa@0.7.19
       - cmake@3.31.11
       - curl@8.20.0 +libidn2
+      - emacs@30.2 gui=x11
       - fftw@3.3.11 -mpi -openmp
       - git@2.53.0 +tcltk
+      - glpk@5.0 +gmp
+      - grace@5.1.25 cflags=-std=gnu89 ^fftw -mpi -openmp ^netcdf-c -mpi ^motif cflags="-std=gnu17 -Wno-error=incompatible-pointer-types"
       - gsl@2.8
       - gzip@1.14
       - hdf5@1.14.6 +cxx +fortran -mpi +hl
@@ -46,18 +52,34 @@ spack:
       - castep@26.11 +libxc ^openblas threads=none
       - castep@24.1 +libxc ^openblas threads=none
       - castep@23.1 +libxc ^openblas threads=none
+      - cp2k@2025.2
       - cp2k@2024.3
+      - gromacs@2026.1 -double
       - gromacs@2024.3 -double
-      - libxc@7.0.0
-      - namd@3.0.3 ^charmpp backend=ucx pmi=pmix ^fftw -mpi
-      - netlib-scalapack@2.2.3
-      - numactl@2.0.19
-      - openblas@0.3.33 threads=none
-      - openblas@0.3.33 threads=openmp
-      - plumed@2.10.0
-      - quantum-espresso@7.5 cflags='-O2' fflags='-O2' # ICE in gcc 12 and 13 vectorisation: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=112404
       - lammps@20250722.4 +mpi +python +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +qeq +reaction +reaxff +replica +rigid +rheo +shock +sph +spin +srd +tally +uef +voronoi +yaff ^python@3.11
       - lammps@20240829.4 +mpi +python +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +qeq +reaction +reaxff +replica +rigid +rheo +shock +sph +spin +srd +tally +uef +voronoi +yaff ^python@3.11
+      - libnsl@2.0.1
+      - libxc@7.0.0
+      - mamba@2.3.0
+      - namd@3.0.3 ^charmpp backend=ucx pmi=pmix ^fftw -mpi
+      - nano@8.7
+      - netlib-scalapack@2.2.3
+      - numactl@2.0.19
+      - openbabel@3.2.0 +openmp
+      - openblas@0.3.33 threads=none
+      - openblas@0.3.33 threads=openmp
+      - openfoam@2512 +int64
+      - openfoam@2312 +int64
+      - paraview@6.1.1 +python ^[virtuals=gl] osmesa ^llvm
+      - plumed@2.10.0
+      - quantum-espresso@7.5 #cflags='-O2' fflags='-O2' # ICE in gcc 12 and 13 vectorisation: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=112404
+      - r@4.5.3 +X +rmath ^openjdk@25.0.2_10 ^icu4c@76.1 cxxstd=17
+      - salome-medcoupling@9.16.0
+      - screen@5.0.1
+      - tmux@3.6a
+      - xcb-util@0.4.1
+      - xcb-util-cursor@0.1.6
+      - libxcursor@1.2.3
 
   specs:
     - $package_specs
