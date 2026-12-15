@@ -12,6 +12,7 @@ spack:
       - intel-oneapi-mkl@2025.3.1 +cluster mpi_family=mpich ^intel-oneapi-mpi
       - intel-oneapi-mkl@2025.3.1 +cluster mpi_family=openmpi ^openmpi%intel-oneapi-compilers@2025.3.2
       - openmpi@4.1.6 fabrics=psm2,ofi schedulers=slurm +legacylaunchers
+      - vasp@6.6.1 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
       - vasp@6.5.1 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
       - vasp@6.4.3 +hdf5 ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
       - vasp@=5.4.4 +scalapack ^intel-oneapi-mpi
