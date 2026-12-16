@@ -1,0 +1,20 @@
+spack:
+
+  concretizer:
+    unify: when_possible
+
+  view: false
+
+  definitions:
+    - compiler: ['%intel-oneapi-compilers@2025.3.2']
+    - package_specs_compiler:
+      - intel-oneapi-mpi@2021.18.0 +external-libfabric
+      - intel-oneapi-mkl@2025.3.1 +cluster mpi_family=mpich ^intel-oneapi-mpi
+      - hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
+      - ucl.arc.hpc.dev.vasp@6.5.1 +hdf5 +vtst ^[virtuals=fftw-api,blas] intel-oneapi-mkl ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
+
+  specs:
+    - matrix:
+      - [$package_specs_compiler]
+      - [$compiler]
+
