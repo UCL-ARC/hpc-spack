@@ -66,6 +66,8 @@ modules:
 
         plumed ^mpi+cuda: '{name}/{version}-{^mpi.name}-cuda/{compiler.name}-{compiler.version}'
 
+        vasp +vtst ^mpi: '{name}/{version}-{^mpi.name}-vtst/{compiler.name}-{compiler.version}'
+
         ^cuda ^mpi: '{name}/{version}-{^mpi.name}-cuda/{compiler.name}-{compiler.version}'
         ^mpi: '{name}/{version}-{^mpi.name}/{compiler.name}-{compiler.version}'
         ^cuda: '{name}/{version}-cuda/{compiler.name}-{compiler.version}'
@@ -74,7 +76,7 @@ modules:
         '^cxx': '{name}/{version}/{compiler.name}-{compiler.version}'
         '^fortran': '{name}/{version}/{compiler.name}-{compiler.version}'
 
-        all:  '{name}/{version}/{compiler.name}-{compiler.version}'
+        all:  '{name}/{version}
 
   prefix_inspections:
     lib: ["LD_LIBRARY_PATH", "LIBRARY_PATH"]
