@@ -14,7 +14,7 @@ spack:
   - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/ompi416_ifort/spack.lock
   - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/ompi418/spack.lock
   - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/vtst_dev/spack.lock
-  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/r452/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/r453/spack.lock
   #- /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/nvidia/spack.lock  
 
   modules:
