@@ -16,7 +16,7 @@ spack:
     - compiler: ['%gcc@14.2.0']
     - package_specs:
       - openjdk@25.0.2_10
-      - plink@1.9.2 ^openblas threads=none
+      - plink@1.9-beta7.7 ^openblas threads=none
     - package_specs_compiler:
       - r@4.5.3 +X +rmath ^openjdk@25.0.2_10 ^icu4c@76.1 cxxstd=17
       - bzip2@1.0.8
