@@ -349,9 +349,9 @@ class Vasp(MakefilePackage, CudaPackage):
             cpp_options.append("-Dsol_compat")
             copy("VASPsol/src/solvation.F", "src/")
 
-        if spec.satisfies("vtst"):
+        if spec.satisfies("+vtst"):
             if spec.satisfies("@=6.5.1"):
-                copy_tree("vtstcode/vtstcode" + self.spec.version, "src/")
+                copy_tree(f"vtstcode/vtstcode{self.spec.version}", "src/")
 
         if spec.satisfies("+hdf5"):
             cpp_options.append("-DVASP_HDF5")
