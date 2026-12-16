@@ -7,14 +7,15 @@ spack:
     unify: when_possible
   view: false
 
-  include_concrete:
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/base
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/intel
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi412
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi416_ifort
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi418
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/r452
-  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/nvidia  
+  include:
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/base/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/intel/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi412/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi416_ifort/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/ompi418/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/vtst_dev/spack.lock
+  - /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/r452/spack.lock
+  #- /apps/spack/0.23/deploy/2026-03/spack/var/spack/environments/nvidia/spack.lock  
 
   modules:
     default:
