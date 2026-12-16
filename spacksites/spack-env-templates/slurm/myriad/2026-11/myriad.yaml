@@ -1,0 +1,18 @@
+spack:
+
+  concretizer:
+    unify: when_possible
+
+  view: false
+
+  include:
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/base/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/r453/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/intel/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/gpu_first/spack.lock
+  - /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/gpu_nvhpc/spack.lock
+
+  modules:
+    default:
+      roots:
+        tcl: $spack/../modules

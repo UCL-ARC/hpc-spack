@@ -24,7 +24,7 @@ spack:
     reuse:
       from:
         - type: environment
-          path: /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/base
+          path: /apps/spack/1.2.2/deploy/2026-11/spack/var/spack/environments/gpu_first
 
   view: false
 
