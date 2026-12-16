@@ -15,7 +15,7 @@ spack:
       - vasp@6.6.1 +hdf5 ^[virtuals=fftw-api] intel-oneapi-mkl ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
       - vasp@6.5.1 +hdf5 ^[virtuals=fftw-api] intel-oneapi-mkl ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
       - vasp@6.4.3 +hdf5 ^[virtuals=fftw-api] intel-oneapi-mkl ^intel-oneapi-mpi ^hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
-      - vasp@=5.4.4 +scalapack ^[virtuals=fftw-api] intel-oneapi-mkl ^intel-oneapi-mpi
+      - vasp@=5.4.4 +scalapack %c,cxx,fortran=oneapi@=2025.3.2 ^mpi=intel-oneapi-mpi +external-libfabric ^[virtuals=blas,lapack,scalapack,fftw-api] intel-oneapi-mkl@=2025.3.1 ^gmake%oneapi # doesn't know was built with oneapi and uses makefile.include.linux_gnu otherwise
       - hdf5 +fortran +mpi +hl ^intel-oneapi-mpi
 
   specs:
