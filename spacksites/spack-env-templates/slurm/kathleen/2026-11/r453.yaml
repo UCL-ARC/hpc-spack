@@ -1,8 +1,8 @@
 spack:
 
   packages:
-    netcdf-c:
-      require: -mpi
+    python:
+      prefer: ['@3.11']
 
   concretizer:
     unify: when_possible
@@ -20,11 +20,11 @@ spack:
     - package_specs_compiler:
       - r@4.5.3 +X +rmath ^openjdk@25.0.2_10 ^icu4c@76.1 cxxstd=17
       - bzip2@1.0.8
-      - cmdstan@2.30.1
-      - gdal@3.13.1 +hdf5 +netcdf +geos +python +libxml2 ^hdf5 -mpi ^openblas threads=none
+      - cmdstan@2.30.1 cxxflags="-Wno-error=changes-meaning"
+      - gdal@3.13.1 +hdf5 +netcdf +geos +python +libxml2 ^hdf5 -mpi ^openblas threads=none ^netcdf-c -mpi
       - geos@3.14.1
       - ghostscript@10.06.0
-      - gmt@6.4.0 ^gdal +hdf5 +netcdf +geos +python +libxml2 ^hdf5 -mpi ^openblas threads=none
+      - gmt@6.4.0 cflags="-Wno-error=implicit-function-declaration" ^gdal +hdf5 +netcdf +geos +python +libxml2 ^hdf5 -mpi ^openblas threads=none ^netcdf-c -mpi
       - graphicsmagick@1.3.43
       - icu4c@76.1 cxxstd=17
       - imagemagick@7.1.1-39
