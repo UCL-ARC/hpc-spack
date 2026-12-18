@@ -11,13 +11,30 @@ spack:
     fftw-api:
       require: 'fftw'
 
+    fftw:
+      require: '%nvhpc@26.9'
+
     mpi:
-      require:
-        - 'openmpi@5'
+      require: 'openmpi@5'
+
+    openmpi:
+      require: '+cuda fabrics=cma schedulers=slurm %nvhpc@26.9'
+
+    rsync:
+      require: '%gcc@14.2.0'
+
+    lz4:
+      require: '%gcc@14.2.0'
+
+    popt:
+      require: '%gcc@14.2.0'
+
+    xxhash:
+      require: '%gcc@14.2.0'
 
     vasp:
       require:
-        - '%blas,c,cxx,fortran,lapack=nvhpc@26.9'
+        - 'target=x86_64_v4 %blas,c,cxx,fortran,lapack=nvhpc@26.9'
 
   concretizer:
     unify: when_possible

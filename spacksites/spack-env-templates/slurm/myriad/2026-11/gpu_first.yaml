@@ -23,6 +23,9 @@ spack:
     mpi:
       require: 'openmpi@5'
 
+    nccl:
+      require: '@2.29.7-1 +cuda cuda_arch=70,80,90'
+
   concretizer:
     unify: when_possible
     reuse:
@@ -39,8 +42,8 @@ spack:
   definitions:
     - compiler: ['%gcc@14.2.0']
     - package:
-      - py-tensorflow@2.21.0 +cuda cuda_arch=70,80,90
-      - py-jax@0.11.2 ^py-jaxlib +cuda cuda_arch=70,80,90 ^cudnn@9.11.1.4-12 ^cuda@12.9.1+allow-unsupported-compilers
+      - py-tensorflow@2.21.0 +cuda cuda_arch=70,80,90 +nccl
+#      - py-jax@0.11.2 ^py-jaxlib@0.11.2 +cuda cuda_arch=70,80,90 +nccl ^cudnn@9.11.1.4-12 
     - package_specs_compiler:
       - namd@3.0.3 +cuda +single_node_gpu cuda_arch=70,80,90 ^charmpp +cuda backend=multicore ^fftw~openmp
       - lammps@20250722.4 +cuda +mpi +python +amoeba +asphere +bocs +body +bpm +brownian +cg-dna +cg-spica +class2 +colloid +colvars +compress +coreshell +dielectric +diffraction +dipole +dpd-basic +dpd-meso +dpd-react +dpd-smooth +drude +eff +electrode +extra-compute +extra-dump +extra-fix +extra-molecule +extra-pair +fep +granular +interlayer +kspace -kokkos +lepton +machdyn +manybody +mc +meam +mesont +misc +ml-iap +ml-pod +ml-snap +ml-uf3 +mofff +molecule +openmp +opt +orient +peri +phonon +plugin +plumed +qeq +reaction +reaxff +replica +rigid +rheo +shock +sph +spin +srd +tally +uef +voronoi +yaff cuda_arch=70,80,90 fft=fftw3 ^fftw+openmp
@@ -48,7 +51,7 @@ spack:
       - gromacs@2025.0 +cuda cuda_arch=70,80,90 +plumed ^fftw~openmp
       - octopus@16.2 +mpi +cuda cuda_arch=70,80,90 ^cuda@12.5.1+allow-unsupported-compilers
       - plumed@2.10.0 +pytorch ^py-torch +cuda cuda_arch=70,80,90 
-      - py-torch@2.13.0 +cuda cuda_arch=70,80,90
+      - py-torch@2.13.0 +cuda cuda_arch=70,80,90 +nccl
       - kokkos@5.2.2 +cuda cuda_arch=70
       - dbcsr@2.10.0 +openmp +mpi +cuda cuda_arch=70 -examples
       - cp2k@2026.2 +cuda +mpi +openmp ~sirius cuda_arch=70 build_system=cmake
